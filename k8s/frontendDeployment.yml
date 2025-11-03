@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pariscitizenfront
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pariscitizenfront
+  template:
+    metadata:
+      labels:
+        app: pariscitizenfront
+    spec:
+      containers:
+        - name: pariscitizenfront
+          image: azizgaaloul/pariscitizenfront
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
