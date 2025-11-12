@@ -10,3 +10,6 @@ spec:
       targetPort: 80    # port sur lequel le conteneur écoute
       protocol: TCP
   type: LoadBalancer
+
+
+

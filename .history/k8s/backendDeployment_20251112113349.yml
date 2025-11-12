@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pariscitizenbackend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pariscitizenbackend
+  template:
+    metadata:
+      labels:
+        app: pariscitizenbackend
+    spec:
+      containers:
+      - name: pariscitizenbackend
+        image: azizgaaloul/pariscitizenbackend:latest
+        ports:
+        - containerPort: 8083
+        env:
+        # === Base de données MySQL ===
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://mysql:3306/plateforme_paris?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+        - name: SPRING_DATASOURCE_USERNAME
+          value: root
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: ""    # ⚠️ aucun mot de passe
+        - name: SPRING_DATASOURCE_DRIVER_CLASS_NAME
+          value: com.mysql.cj.jdbc.Driver
+        # === Hibernate / JPA ===
+        - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+          value: update
+        - name: SPRING_JPA_SHOW_SQL
+          value: "true"
+        - name: SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT
+          value: org.hibernate.dialect.MySQL8Dialect
+        # === JWT / Sécurité ===
+        - name: JWT_SECRET
+          value: VotreCleSecreteTresLongueEtSecuriseeAuMoins256BitsMinimumPourHS256AlgorithmeSecurity2024
+        - name: JWT_EXPIRATION
+          value: "86400000"
+        - name: JWT_REFRESH_EXPIRATION
+          value: "604800000"
+        # === CORS ===
+        - name: CORS_ALLOWED_ORIGINS
+          value: "*"
+        - name: CORS_ALLOWED_METHODS
+          value: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+        - name: CORS_ALLOWED_HEADERS
+          value: "*"
+        - name: CORS_ALLOW_CREDENTIALS
+          value: "true"
+        # === Serveur ===
+        - name: SERVER_PORT
+          value: "8083"
+
+
+
